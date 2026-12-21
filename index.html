@@ -1,17 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Photobooth — Pelepasan Siswa SMAN 6 Bandung Angkatan 2027</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Libraries: QR Code, Barcode 1D, HTML5 QR Scanner -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" defer></script>
     <script src="https://unpkg.com/html5-qrcode" defer></script>
@@ -40,7 +36,7 @@
         :root {
             --maroon: #6A0D25;
             --orange: #E86A17;
-            --gold: '#D4AF37';
+            --gold: #D4AF37;
             --navy: #0F1E36;
             --cream: #F5F1E8;
         }
@@ -95,11 +91,8 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
-    <!-- Toast Notifications -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-[999] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
 
-    <!-- Custom Modal (Undo Check-in / Pindah Booth) -->
     <div id="action-modal" class="hidden fixed inset-0 z-[100] bg-[#081221]/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-3xl border-2 border-[#D4AF37] shadow-2xl overflow-hidden">
             <div class="bg-[#0F1E36] px-5 py-4 text-white border-b border-[#D4AF37]">
@@ -145,7 +138,6 @@
                 </p>
                 <div class="gold-line mt-4"></div>
             </div>
-
             <div class="px-6 pt-5 bg-white">
                 <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#F5F1E8] border border-[#D4AF37]/40">
                     <button type="button" id="tab-login-student" onclick="switchLoginRole('student')"
@@ -158,8 +150,6 @@
                     </button>
                 </div>
             </div>
-
-            <!-- Form Login Peserta -->
             <form id="form-login-student" onsubmit="handleStudentLogin(event)" class="p-6 space-y-4">
                 <div>
                     <label for="login-class" class="block text-xs font-extrabold uppercase tracking-wider text-[#0F1E36] mb-1.5">
@@ -170,7 +160,6 @@
                         <option value="">-- Pilih Kelas --</option>
                     </select>
                 </div>
-
                 <div>
                     <label for="login-search" class="block text-xs font-extrabold uppercase tracking-wider text-[#0F1E36] mb-1.5">
                         Filter Nama / NIS (Opsional)
@@ -179,7 +168,6 @@
                         placeholder="Ketik nama atau NIS..."
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-[#F5F1E8]/60 text-sm text-[#0F1E36] disabled:opacity-60 focus:bg-white focus:border-[#E86A17] focus:outline-none">
                 </div>
-
                 <div>
                     <label for="login-student" class="block text-xs font-extrabold uppercase tracking-wider text-[#0F1E36] mb-1.5">
                         2. Pilih Nama Siswa
@@ -189,18 +177,14 @@
                         <option value="">-- Pilih kelas terlebih dahulu --</option>
                     </select>
                 </div>
-
                 <div class="p-3 rounded-xl bg-[#F5F1E8] border border-[#D4AF37]/60 text-xs text-[#0F1E36] leading-relaxed">
                     Login peserta <strong>tanpa password</strong>. 1 NIS = <strong>1 Booth & 1 Tiket</strong> (maks. 100 tiket/booth). Waktu: <strong>Pukul 12.45 - 14.45 WIB</strong>.
                 </div>
-
                 <button type="submit"
                     class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#6A0D25] via-[#8A1533] to-[#E86A17] text-white font-extrabold text-sm shadow-lg hover:opacity-95 transition">
                     Masuk sebagai Peserta
                 </button>
             </form>
-
-            <!-- Form Login Panitia -->
             <form id="form-login-admin" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4 hidden">
                 <div>
                     <label for="login-admin-officer" class="block text-xs font-extrabold uppercase tracking-wider text-[#0F1E36] mb-1.5">
@@ -225,7 +209,6 @@
                 </button>
             </form>
         </div>
-
         <p class="text-[11px] text-[#D4AF37] mt-5 font-semibold text-center">
             Panitia Pelepasan SMAN 6 Bandung 2027 • 328 Siswa Kelas XII (XII-1 s.d. XII-9)
         </p>
@@ -260,7 +243,6 @@
         <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
             <!-- ==================== PANEL PESERTA ==================== -->
             <section id="panel-student" class="hidden">
-                <!-- Formulir Pilih Booth & Booking -->
                 <div id="student-booking-box" class="max-w-3xl mx-auto bg-white rounded-3xl shadow-xl border-2 border-[#D4AF37]/70 overflow-hidden">
                     <div class="bg-[#0F1E36] px-6 py-5 text-white border-b-2 border-[#D4AF37]">
                         <h2 class="font-display text-xl sm:text-2xl font-bold">Pilih Booth & Booking Tiket</h2>
@@ -281,7 +263,6 @@
                                 <p id="std-class" class="font-bold text-sm text-[#0F1E36] mt-0.5">-</p>
                             </div>
                         </div>
-
                         <div class="p-3.5 rounded-2xl bg-[#0F1E36] text-white border border-[#D4AF37] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <p class="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]">Jadwal Pelaksanaan</p>
@@ -289,25 +270,21 @@
                             </div>
                             <span class="px-3 py-1 rounded-full bg-[#E86A17] text-white text-xs font-extrabold w-fit">Pilih 1 Booth</span>
                         </div>
-
                         <div id="booth-full-alert" class="hidden p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900 text-xs font-semibold">
                             Sebagian booth telah mencapai batas maksimal 100 tiket. Silakan pilih booth lain yang masih tersedia.
                         </div>
-
                         <div>
                             <p class="text-xs font-extrabold uppercase tracking-wider text-[#0F1E36] mb-2.5">
                                 Pilih Lokasi Photobooth (Maksimal 100 Tiket / Booth):
                             </p>
                             <div id="booth-cards-container" class="grid grid-cols-1 gap-3.5"></div>
                         </div>
-
                         <button type="submit" id="btn-submit-booking" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#6A0D25] via-[#8A1533] to-[#E86A17] text-white font-extrabold text-sm shadow-lg hover:opacity-95 transition disabled:opacity-50 disabled:cursor-not-allowed">
                             Konfirmasi & Booking Tiket Sekarang
                         </button>
                     </form>
                 </div>
 
-                <!-- E-Ticket Digital -->
                 <div id="student-ticket-box" class="hidden flex flex-col items-center">
                     <div id="printable-ticket" class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-[#D4AF37] overflow-hidden">
                         <div class="bg-gradient-to-br from-[#081221] via-[#0F1E36] to-[#6A0D25] p-6 text-white">
@@ -320,13 +297,11 @@
                                 <span id="tkt-class">-</span> • NIS <span id="tkt-nis" class="font-mono">-</span>
                             </p>
                         </div>
-
                         <div class="mx-6 mt-5 p-4 rounded-2xl bg-[#0F1E36] text-white border-2 border-[#D4AF37] text-center shadow-md">
                             <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#D4AF37]">Lokasi Booth Anda</p>
                             <p id="tkt-booth" class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">-</p>
                             <p id="tkt-booth-desc" class="text-xs font-semibold text-[#E86A17] mt-1">-</p>
                         </div>
-
                         <div class="px-6 py-4 border-b-2 border-dashed border-[#D4AF37]/60 flex items-center justify-between text-xs gap-3 mt-2">
                             <div>
                                 <p class="text-slate-400 font-bold uppercase text-[10px]">Waktu Photobooth</p>
@@ -337,19 +312,15 @@
                                 <p id="tkt-sync" class="font-bold text-[#0F1E36] mt-0.5">Lokal</p>
                             </div>
                         </div>
-
                         <div class="p-6 flex flex-col items-center text-center">
                             <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#6A0D25] mb-1">Barcode & QR untuk Panitia</p>
                             <p id="tkt-holder" class="text-sm font-extrabold text-[#0F1E36] mb-3">-</p>
-
                             <div class="p-3 rounded-2xl border-2 border-[#D4AF37]/70 bg-white mb-3 flex items-center justify-center min-h-[168px] min-w-[168px]">
                                 <div id="tkt-qrcode"></div>
                             </div>
-
                             <div class="w-full flex justify-center my-2 overflow-x-auto">
                                 <svg id="tkt-barcode" class="h-14"></svg>
                             </div>
-
                             <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-2">Kode Manual (Angka Saja)</p>
                             <div class="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F1E36] text-[#D4AF37] border border-[#D4AF37] font-mono text-lg font-extrabold tracking-widest">
                                 <span id="tkt-code">00000000</span>
@@ -358,7 +329,6 @@
                             <p id="tkt-scan-time" class="text-xs font-bold text-emerald-700 mt-3 hidden"></p>
                         </div>
                     </div>
-
                     <div class="w-full max-w-md grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 no-print">
                         <button type="button" onclick="downloadTicketPNG()" class="py-3 px-3 rounded-xl bg-gradient-to-r from-[#6A0D25] to-[#E86A17] text-white font-bold text-xs shadow">Simpan E-Ticket (PNG)</button>
                         <button type="button" onclick="window.print()" class="py-3 px-3 rounded-xl bg-[#0F1E36] text-[#D4AF37] border border-[#D4AF37] font-bold text-xs">Cetak PDF</button>
@@ -369,7 +339,6 @@
 
             <!-- ==================== PANEL PANITIA ==================== -->
             <section id="panel-admin" class="hidden space-y-5">
-                <!-- Banner Status Jaringan & Outbox -->
                 <div class="bg-[#0F1E36] text-white px-4 py-3 rounded-2xl border border-[#D4AF37] flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div class="flex items-center gap-2">
                         <span id="net-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -378,8 +347,11 @@
                         <span>Petugas: <strong id="admin-officer-label" class="text-[#D4AF37]">Panitia</strong></span>
                     </div>
                     <div class="flex items-center gap-2">
+                        <button type="button" onclick="pullFromSheet()" class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-bold hover:opacity-90">
+                            Sync Sheet
+                        </button>
                         <span class="px-2.5 py-1 rounded-full bg-[#6A0D25] border border-[#D4AF37]/50 font-bold">
-                            Outbox Antrean: <span id="outbox-count-badge">0</span>
+                            Outbox: <span id="outbox-count-badge">0</span>
                         </span>
                         <button type="button" onclick="flushOutbox()" class="px-3 py-1 rounded-lg bg-[#E86A17] text-white font-bold hover:opacity-90">
                             Kirim Ulang
@@ -387,10 +359,8 @@
                     </div>
                 </div>
 
-                <!-- Statistik Kuota per Booth -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="admin-booth-stats"></div>
 
-                <!-- Navigasi 5 Tab Panitia -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 bg-white p-2 rounded-2xl border-2 border-[#D4AF37]/50">
                     <button type="button" data-tab="scan" onclick="switchAdminTab('scan')" class="admin-tab py-2.5 px-2 rounded-xl text-xs font-bold bg-[#6A0D25] text-white">1. Scan QR</button>
                     <button type="button" data-tab="arrival" onclick="switchAdminTab('arrival')" class="admin-tab py-2.5 px-2 rounded-xl text-xs font-bold text-[#0F1E36] hover:bg-[#F5F1E8]">2. Kedatangan</button>
@@ -399,7 +369,6 @@
                     <button type="button" data-tab="sheet" onclick="switchAdminTab('sheet')" class="admin-tab py-2.5 px-2 rounded-xl text-xs font-bold text-[#0F1E36] hover:bg-[#F5F1E8] col-span-2 sm:col-span-1">5. Sync & Sheet</button>
                 </div>
 
-                <!-- TAB 1: SCAN BARCODE / QR -->
                 <div id="admin-tab-scan" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <div class="lg:col-span-6 space-y-4">
                         <div class="bg-white rounded-3xl p-5 border-2 border-[#D4AF37]/50 shadow">
@@ -420,7 +389,6 @@
                                 <button type="button" onclick="switchCamera()" class="py-2.5 px-2 rounded-xl bg-[#E86A17] text-white text-xs font-bold">Ganti Cam</button>
                             </div>
                         </div>
-
                         <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow space-y-3">
                             <h3 class="font-bold text-[#0F1E36]">Check-in Cepat (Kode 8 Digit / NIS / Nama) & Upload</h3>
                             <form onsubmit="handleManualScan(event)" class="flex gap-2">
@@ -440,14 +408,12 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="lg:col-span-6 bg-white rounded-3xl p-6 border-2 border-[#D4AF37]/50 shadow min-h-[380px] flex flex-col items-center justify-center text-center" id="scan-result-box">
                         <p class="font-display text-xl font-bold text-[#0F1E36]">Siap Memindai Tiket</p>
                         <p class="text-xs text-slate-500 mt-1 max-w-sm">Arahkan kamera ke Barcode/QR peserta, upload foto, atau cari berdasarkan kode 8 digit, NIS, atau Nama.</p>
                     </div>
                 </div>
 
-                <!-- TAB 2: URUTAN KEDATANGAN PER BOOTH -->
                 <div id="admin-tab-arrival" class="hidden space-y-4">
                     <div class="bg-white rounded-3xl p-5 border-2 border-[#D4AF37]/50 shadow">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -466,7 +432,6 @@
                     </div>
                 </div>
 
-                <!-- TAB 3: REKAP & KELOLA -->
                 <div id="admin-tab-rekap" class="hidden space-y-4">
                     <div class="bg-white rounded-3xl p-4 border border-slate-200 flex flex-wrap gap-2 items-center justify-between">
                         <div class="flex flex-wrap gap-2">
@@ -485,7 +450,6 @@
                         </div>
                         <button type="button" onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-[#6A0D25] text-white text-xs font-bold">Ekspor CSV</button>
                     </div>
-
                     <div class="bg-white rounded-3xl border border-slate-200 overflow-x-auto">
                         <table class="w-full text-left text-xs">
                             <thead class="bg-[#0F1E36] text-[#D4AF37] uppercase">
@@ -506,7 +470,6 @@
                     </div>
                 </div>
 
-                <!-- TAB 4: AUDIT LOG -->
                 <div id="admin-tab-audit" class="hidden space-y-4">
                     <div class="bg-white rounded-3xl p-5 border-2 border-[#D4AF37]/50 shadow">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -533,18 +496,16 @@
                     </div>
                 </div>
 
-                <!-- TAB 5: SYNC & GOOGLE SHEET -->
                 <div id="admin-tab-sheet" class="hidden bg-white rounded-3xl p-6 border-2 border-[#D4AF37]/50 space-y-5">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <h3 class="font-display text-xl font-bold text-[#0F1E36]">Sinkronisasi 2 Arah & Google Spreadsheet</h3>
-                            <p class="text-xs text-slate-600 mt-0.5">Menggunakan <strong>LockService.getScriptLock()</strong> di Apps Script untuk mencegah kuota jebol saat booking bersamaan.</p>
+                            <p class="text-xs text-slate-600 mt-0.5">Menggunakan <strong>LockService.getScriptLock()</strong> di Apps Script untuk mencegah kuota jebol & duplikasi NIS lintas HP.</p>
                         </div>
                         <button type="button" onclick="pullFromSheet()" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-xs shadow">
                             Tarik Data dari Sheet (GET)
                         </button>
                     </div>
-
                     <div class="p-4 rounded-2xl bg-[#F5F1E8] border border-[#D4AF37]/60 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div>
                             <p class="font-bold text-[#0F1E36]">Offline Outbox Queue: <span id="outbox-count-detail" class="text-[#6A0D25] font-extrabold">0 item tertunda</span></p>
@@ -552,12 +513,10 @@
                         </div>
                         <button type="button" onclick="flushOutbox()" class="px-4 py-2 rounded-xl bg-[#E86A17] text-white font-bold">Kirim Ulang Antrean</button>
                     </div>
-
                     <div class="flex flex-col sm:flex-row gap-2">
                         <input type="url" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
                         <button type="button" onclick="saveSheetUrl()" class="px-5 py-2.5 rounded-xl bg-[#0F1E36] text-[#D4AF37] font-bold text-sm">Simpan URL</button>
                     </div>
-
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-[#0F1E36]">Kode Google Apps Script Lengkap (<code>doGet</code> + <code>doPost</code> + <code>LockService</code> + <code>AuditLog</code>):</span>
                         <button type="button" onclick="copyAppsScript()" class="px-3 py-1.5 rounded-lg bg-[#6A0D25] text-white text-xs font-bold">Salin Kode</button>
@@ -572,18 +531,16 @@
         const ADMIN_PASSWORD = 'PANITIAPELEPASAN27';
         const PHOTOBOOTH_TIME = 'Pukul 12.45 - 14.45 WIB';
         const MAX_QUOTA_PER_BOOTH = 100;
-        const STORAGE_BOOKINGS = 'sman6_2027_bookings_v4';
-        const STORAGE_AUDIT = 'sman6_2027_audit_v4';
-        const STORAGE_OUTBOX = 'sman6_2027_outbox_v4';
-        const STORAGE_SHEET_URL = 'sman6_2027_sheet_url_v4';
-
+        const DEFAULT_SHEET_URL = '';
+        const STORAGE_BOOKINGS = 'sman6_2027_bookings_v5';
+        const STORAGE_AUDIT = 'sman6_2027_audit_v5';
+        const STORAGE_OUTBOX = 'sman6_2027_outbox_v5';
+        const STORAGE_SHEET_URL = 'sman6_2027_sheet_url_v5';
         const BOOTHS = [
             { id: 'booth1', name: 'Photobooth 1', room: 'Kelas X-1', fullLabel: 'Photobooth 1 (Kelas X-1)', desc: 'Yearbook — Hanya mendapat soft file', badge: 'YEARBOOK • SOFT FILE', quota: MAX_QUOTA_PER_BOOTH },
             { id: 'booth2', name: 'Photobooth 2', room: 'Kelas X-2', fullLabel: 'Photobooth 2 (Kelas X-2)', desc: 'Mendapat print foto + soft file', badge: 'PRINT + SOFT FILE', quota: MAX_QUOTA_PER_BOOTH },
             { id: 'booth3', name: 'Photobooth 3', room: 'Kelas X-3', fullLabel: 'Photobooth 3 (Kelas X-3)', desc: 'Mendapat print foto + soft file', badge: 'PRINT + SOFT FILE', quota: MAX_QUOTA_PER_BOOTH }
         ];
-
-        // 328 Data Siswa Kelas XII-1 s.d. XII-9 SMAN 6 Bandung
         const STUDENTS = [
             {nis:'2425.10.003',nama:'ACHMAD FAITH HAUZAN ZADA',kelas:'XII-1'},{nis:'2425.10.008',nama:'AFGAN ADILLIANSYAH HAKIM',kelas:'XII-1'},{nis:'2425.10.011',nama:'AGNIYA SYARIFAH',kelas:'XII-1'},{nis:'2425.10.021',nama:'ALICIA AMARA PUTRI SYAFIRA',kelas:'XII-1'},{nis:'2425.10.022',nama:'ALIF ADZANI',kelas:'XII-1'},{nis:'2425.10.025',nama:'ALISA ARBA NURROHMAH',kelas:'XII-1'},{nis:'2425.10.031',nama:'AMAN ARYA RIDZKY KURNIAWAN',kelas:'XII-1'},{nis:'2425.10.045',nama:'ATHIFA AULIAHANA',kelas:'XII-1'},{nis:'2425.10.046',nama:'ATTAR GAUTAMA PUTRA PRIATNA',kelas:'XII-1'},{nis:'2425.10.082',nama:'FARIS FAJRI DWI ANDIKA',kelas:'XII-1'},{nis:'2425.11.336',nama:'FEBRINA ADELINA PRIHASTIWI',kelas:'XII-1'},{nis:'2425.10.091',nama:'FIANTIKA PRATIWI ISKANDAR',kelas:'XII-1'},{nis:'2425.10.092',nama:'FIBRAN ZULKIFLI',kelas:'XII-1'},{nis:'2425.10.093',nama:'FIRZAL DZAKY ATHALLAH',kelas:'XII-1'},{nis:'2425.10.096',nama:'GENTRA PROSA ADZANIASRY',kelas:'XII-1'},{nis:'2425.10.106',nama:'HANA SYIFA MAITSA',kelas:'XII-1'},{nis:'2425.10.108',nama:'HAURA NURAIDA LUTHFIYYAH',kelas:'XII-1'},{nis:'2425.10.109',nama:'HELENA ROSUL NURHAYATI',kelas:'XII-1'},{nis:'2425.10.114',nama:'INGE APRILLIA SUKMANA PUTRI',kelas:'XII-1'},{nis:'2425.10.156',nama:'MAYSKA MERINA SAULINA SITUMORANG',kelas:'XII-1'},{nis:'2425.10.159',nama:'MELINDA RASENDRIYA PUTRI',kelas:'XII-1'},{nis:'2425.10.166',nama:'MONA APRILIA',kelas:'XII-1'},{nis:'2425.10.171',nama:'MUHAMAD RIFQI YUGA PRAMA',kelas:'XII-1'},{nis:'2425.10.179',nama:'MUHAMMAD EVAN MAULANA',kelas:'XII-1'},{nis:'2425.10.188',nama:'MUHAMMAD MIZAN SHOLAHUDDIN',kelas:'XII-1'},{nis:'2425.10.196',nama:'MUHAMMAD SULTAN THAHAA',kelas:'XII-1'},{nis:'2425.10.204',nama:'NABILA ZAHRA KURNIA',kelas:'XII-1'},{nis:'2425.10.233',nama:'RAFI ALFARISI MULYANA',kelas:'XII-1'},{nis:'2425.10.241',nama:'RASYA AUFA ALGHIFARI',kelas:'XII-1'},{nis:'2425.10.254',nama:'REZNANDIKA FAJAR MAULANA',kelas:'XII-1'},{nis:'2425.10.263',nama:'RIZKY ABADI RAMADHAN',kelas:'XII-1'},{nis:'2425.10.264',nama:'RIZKY CHAIRIL PUTRA',kelas:'XII-1'},{nis:'2425.10.293',nama:'SOFI NUR ZAKIAH',kelas:'XII-1'},{nis:'2425.10.317',nama:'YUNITA AURELIA NIFSU GHANIZAH',kelas:'XII-1'},{nis:'2425.10.319',nama:'ZAHRA MALIKA AMALIA',kelas:'XII-1'},{nis:'2425.10.328',nama:'ZHEVALITA CHOIRUNISA',kelas:'XII-1'},
             {nis:'2425.10.012',nama:'AHMAD DZAKI KURNIAWAN',kelas:'XII-2'},{nis:'2425.10.019',nama:'ALFY APRIAN HARDIAWAN',kelas:'XII-2'},{nis:'2425.10.024',nama:'ALIKA AZKA PUTRI',kelas:'XII-2'},{nis:'2425.10.029',nama:'ALTERA REALYTA MELODY',kelas:'XII-2'},{nis:'2425.10.039',nama:'ARDIKA SALSABELA',kelas:'XII-2'},{nis:'2425.10.042',nama:'ARIIQ NAUFAL PUTRA TAMYIZ',kelas:'XII-2'},{nis:'2425.10.043',nama:'ARINI MIRZA YASYFA',kelas:'XII-2'},{nis:'2425.10.051',nama:'BIMO AGASTYA RAIZAGANI',kelas:'XII-2'},{nis:'2425.10.054',nama:'CATHY NUR ALYA',kelas:'XII-2'},{nis:'2425.10.063',nama:"DEVON QUR'AINI UTOMO",kelas:'XII-2'},{nis:'2425.10.068',nama:'DIVA AULIA BAHTIAR',kelas:'XII-2'},{nis:'2425.10.089',nama:'FAZIRA ADZRA LIYA',kelas:'XII-2'},{nis:'2425.10.098',nama:'GIANLUIGHI HARSYA PRAYOGO',kelas:'XII-2'},{nis:'2425.10.100',nama:'GIRGI GUSTIAN',kelas:'XII-2'},{nis:'2425.10.101',nama:'GUNAWAN SANTOSA',kelas:'XII-2'},{nis:'2425.10.111',nama:'HILMI ABI ASQOLANI',kelas:'XII-2'},{nis:'2425.10.127',nama:'KEISYA AYUDYA KUSUMAH HIDAYAT',kelas:'XII-2'},{nis:'2425.10.129',nama:'KEN YOZA V BENUA REHNGENANA BARUS',kelas:'XII-2'},{nis:'2425.10.131',nama:'KEYSHA NAURAH HAIRANI',kelas:'XII-2'},{nis:'2425.10.134',nama:'KHANSA KEYSANI AZ-ZAHRA',kelas:'XII-2'},{nis:'2425.10.139',nama:'KIRANI KURNIAWAN',kelas:'XII-2'},{nis:'2425.10.163',nama:'MOCHAMMAD FIRMANSYAH EFFENDI',kelas:'XII-2'},{nis:'2425.10.164',nama:'MOHAMAD RIZKY FARREL',kelas:'XII-2'},{nis:'2425.10.190',nama:'MUHAMMAD RAFKA NUGRAHA',kelas:'XII-2'},{nis:'2425.10.199',nama:'MUHAMMAD YUSUF MAULUDIN',kelas:'XII-2'},{nis:'2425.10.214',nama:'NAZRIL RIZKY RAMADHAN',kelas:'XII-2'},{nis:'2425.10.215',nama:'NESYA DWI DELIA PUTRI',kelas:'XII-2'},{nis:'2425.10.226',nama:'QUILLA NAFISA AZZAHRA',kelas:'XII-2'},{nis:'2425.10.239',nama:'RAMADHANI ANDJAR ESTIANTO',kelas:'XII-2'},{nis:'2425.10.244',nama:'REINA NAFISHA',kelas:'XII-2'},{nis:'2425.10.275',nama:'SATRIA JABAR SIDIQ',kelas:'XII-2'},{nis:'2425.10.278',nama:'SEPTIAN RIZKI RAMADAN',kelas:'XII-2'},{nis:'2425.10.296',nama:'SUNAENA PUTRI AL MIRA',kelas:'XII-2'},{nis:'2425.10.305',nama:'TASYA AULIA',kelas:'XII-2'},{nis:'2425.10.306',nama:'TASYA MILA RAHAYU',kelas:'XII-2'},{nis:'2425.10.320',nama:'ZAHRA NAZRYA TAUFIK',kelas:'XII-2'},{nis:'2425.10.321',nama:'ZAHRA NUR RACHMA',kelas:'XII-2'},
@@ -595,8 +552,8 @@
             {nis:'2425.10.007',nama:'ADLIN',kelas:'XII-8'},{nis:'2425.10.014',nama:'AL MAIRA QUEENSHA NEMANZA',kelas:'XII-8'},{nis:'2425.10.038',nama:'ANUGERAH RIZKI KASTOLANI',kelas:'XII-8'},{nis:'2425.10.049',nama:'AZIS AL-QYASIDKA',kelas:'XII-8'},{nis:'2425.10.062',nama:'DENON ISTIANTI GUNAWAN',kelas:'XII-8'},{nis:'2425.10.064',nama:'DEZAN ANDIKA SATRIA PUTRA',kelas:'XII-8'},{nis:'2425.10.072',nama:'ELVIRA MAHARANI',kelas:'XII-8'},{nis:'2425.10.080',nama:'FAHRIZA AZKI PUTRA KURNIA',kelas:'XII-8'},{nis:'2425.10.084',nama:'FATHIR APRIANA',kelas:'XII-8'},{nis:'2425.10.085',nama:'FATHIYA NAYLA IZZATI',kelas:'XII-8'},{nis:'2425.10.123',nama:'KAYLA SABRINA BENHAR',kelas:'XII-8'},{nis:'2425.10.143',nama:'LOVELYA KAKENDRA SRI JUNIARLA',kelas:'XII-8'},{nis:'2425.10.144',nama:'LUTHFI ADNAN FIRDAUS',kelas:'XII-8'},{nis:'2425.10.155',nama:'MAYA FITRI ANGGRAENI',kelas:'XII-8'},{nis:'2425.10.157',nama:'MEISYA KAMALANI',kelas:'XII-8'},{nis:'2425.10.168',nama:'MUHAMAD IKRAM RIZKIAWAN PUTRA',kelas:'XII-8'},{nis:'2425.10.170',nama:'MUHAMAD REYANDI KUSNADI',kelas:'XII-8'},{nis:'2425.10.181',nama:'MUHAMMAD FAISHAL FATUR RAHMAN',kelas:'XII-8'},{nis:'2425.10.192',nama:'MUHAMMAD REVAN ABBASI',kelas:'XII-8'},{nis:'2425.10.210',nama:'NARESWARI AZ-ZAQIA YUSUF',kelas:'XII-8'},{nis:'2425.10.218',nama:'NIZAR MAULA SYAHID',kelas:'XII-8'},{nis:'2425.10.235',nama:"RAIHAN INDHAN AL'AZIZ",kelas:'XII-8'},{nis:'2425.10.240',nama:'RANGGA DWI BAGJA',kelas:'XII-8'},{nis:'2425.10.246',nama:'RENDRA RAMDHAN KOESWARA',kelas:'XII-8'},{nis:'2425.10.247',nama:'RENDY PRAYOGA',kelas:'XII-8'},{nis:'2425.10.248',nama:'RENITA TSALTSA MAULIDIA',kelas:'XII-8'},{nis:'2425.10.265',nama:'RIZQIWAHID FARRAS AL FAYADH',kelas:'XII-8'},{nis:'2425.10.281',nama:'SHAFA NUR HANIFAH',kelas:'XII-8'},{nis:'2425.10.288',nama:'SHERLY APRILLIA',kelas:'XII-8'},{nis:'2425.10.294',nama:'SRI AI WAHYUNI',kelas:'XII-8'},{nis:'2425.10.295',nama:'SUCI HANAYANTI',kelas:'XII-8'},{nis:'2425.10.299',nama:'SYEIRA NAZWA',kelas:'XII-8'},{nis:'2425.10.300',nama:'SYIFA EKA SAPUTRI',kelas:'XII-8'},{nis:'2425.10.301',nama:'SYIFA NUR KHARISMA',kelas:'XII-8'},{nis:'2425.10.314',nama:'WAHYU SAEPUDIN',kelas:'XII-8'},{nis:'2425.10.329',nama:'ZIELDZIAN JUNIADI DIPUTRA',kelas:'XII-8'},
             {nis:'2425.10.016',nama:'ALDY REZKY FRAN WIRANATA',kelas:'XII-9'},{nis:'2425.10.017',nama:'ALENDRA ALIFASANNA AYUPUTERI WIBOWO',kelas:'XII-9'},{nis:'2425.10.036',nama:'ANNISA SABRINA PUTRI SURYADI',kelas:'XII-9'},{nis:'2425.10.050',nama:'BILAL RADITIA',kelas:'XII-9'},{nis:'2425.10.058',nama:'CHERYL ADZRA NANDIKA',kelas:'XII-9'},{nis:'2425.10.059',nama:'DAFFA IBNI ARKANDHIA',kelas:'XII-9'},{nis:'2425.10.065',nama:'DIKA DZULFIQAR',kelas:'XII-9'},{nis:'2425.10.067',nama:'DINARA GHASSANI BUDIANTO',kelas:'XII-9'},{nis:'2425.10.073',nama:'EVI AGUSTINA SAPUTRI',kelas:'XII-9'},{nis:'2425.10.083',nama:'FATHAN MAULANA CHANDRA',kelas:'XII-9'},{nis:'2425.10.094',nama:'FREDERIK',kelas:'XII-9'},{nis:'2425.10.102',nama:'HAJJIDA SYIFA AISYA HANANIA',kelas:'XII-9'},{nis:'2425.10.105',nama:'HANA NUR JANNAH',kelas:'XII-9'},{nis:'2425.10.107',nama:'HASNA QORNIN QONITA',kelas:'XII-9'},{nis:'2425.10.113',nama:'INDRA GIRI NUGRAHA',kelas:'XII-9'},{nis:'2425.10.115',nama:'IRMA MARIANI TRI SUHERLI',kelas:'XII-9'},{nis:'2425.11.332',nama:'KHOIRIL UMMAH ADIPRAJA',kelas:'XII-9'},{nis:'2425.10.147',nama:'MACHARIS GILBAN NAFI',kelas:'XII-9'},{nis:'2425.10.153',nama:'MARSYA GLEDISYILAWATI',kelas:'XII-9'},{nis:'2425.10.158',nama:"MEISYA LU'LU ULHUSNA",kelas:'XII-9'},{nis:'2425.10.160',nama:'MELYKA WIDIAGUSTIN NURJAMILAH',kelas:'XII-9'},{nis:'2425.10.169',nama:'MUHAMAD NAUFAL SIDIQ',kelas:'XII-9'},{nis:'2425.10.197',nama:'MUHAMMAD SYAHRUL HIDAYATTULLOH',kelas:'XII-9'},{nis:'2425.10.201',nama:'MUKTI IBRAHIM JINANI',kelas:'XII-9'},{nis:'2425.10.216',nama:'NIKEISHA SYIFA PRADIPA NURHADI',kelas:'XII-9'},{nis:'2425.10.228',nama:'RADEN PUTRI KIRANA SUKMA',kelas:'XII-9'},{nis:'2425.10.256',nama:'RICHETTA BALQUES CHANDRANINGTYAS',kelas:'XII-9'},{nis:'2425.10.260',nama:'RISMA PUTRI RAMADHANI',kelas:'XII-9'},{nis:'2425.10.261',nama:'RISMAN MAULANA BASTIAN',kelas:'XII-9'},{nis:'2425.10.262',nama:'RIZKA PUTRI SETIANI',kelas:'XII-9'},{nis:'2425.10.284',nama:'SHAKILA ZHAHRANY KHOIRUNNISA',kelas:'XII-9'},{nis:'2425.10.291',nama:"SISKA PUTRI NUR'AINI",kelas:'XII-9'},{nis:'2425.10.302',nama:'SYIFFA AZZAHRA',kelas:'XII-9'},{nis:'2425.10.310',nama:'TIARA NAMI PUTRI',kelas:'XII-9'},{nis:'2425.10.318',nama:'ZAHRA KARTINI PUTRI',kelas:'XII-9'},{nis:'2425.10.325',nama:'ZASKIA YULIANA PUTRI',kelas:'XII-9'},{nis:'2425.10.322',nama:'ZAHROTUS SITA',kelas:'XII-9'}
         ];
-
         const CLASSES = ['XII-1','XII-2','XII-3','XII-4','XII-5','XII-6','XII-7','XII-8','XII-9'];
+
         let bookings = loadJSON(STORAGE_BOOKINGS, []);
         let auditLogs = loadJSON(STORAGE_AUDIT, []);
         let outboxQueue = loadJSON(STORAGE_OUTBOX, []);
@@ -606,6 +563,7 @@
         let lastScanCode = '';
         let lastScanAt = 0;
         let modalContext = null;
+        let pollTimer = null;
 
         function loadJSON(key, fallback) {
             try {
@@ -624,17 +582,17 @@
             } catch {}
             updateOutboxUI();
         }
-
+        function getSheetUrl() {
+            return (localStorage.getItem(STORAGE_SHEET_URL) || DEFAULT_SHEET_URL || '').trim();
+        }
         function handleLogoError(imgEl, fallbackId) {
             imgEl.style.display = 'none';
             const fb = document.getElementById(fallbackId);
             if (fb) fb.classList.remove('hidden');
         }
-
         function getBoothById(id) {
             return BOOTHS.find(b => b.id === id) || BOOTHS[0];
         }
-
         function showToast(message, type = 'info') {
             const box = document.getElementById('toast-container');
             const colors = {
@@ -649,8 +607,6 @@
             box.appendChild(el);
             setTimeout(() => el.remove(), 3500);
         }
-
-        // Web Audio API Beep Feedback
         function playBeep(type = 'success') {
             try {
                 const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -683,7 +639,6 @@
                     CLASSES.map(c => `<option value="${c}">${c}</option>`).join('');
             }
         }
-
         function switchLoginRole(role) {
             const isStudent = role === 'student';
             document.getElementById('tab-login-student').className = isStudent
@@ -695,7 +650,6 @@
             document.getElementById('form-login-student').classList.toggle('hidden', !isStudent);
             document.getElementById('form-login-admin').classList.toggle('hidden', isStudent);
         }
-
         function onClassSelectChange() {
             const cls = document.getElementById('login-class').value;
             const searchEl = document.getElementById('login-search');
@@ -710,18 +664,21 @@
             searchEl.disabled = false;
             studentEl.disabled = false;
             populateStudentDropdown();
+            pullFromSheet(true);
         }
-
         function populateStudentDropdown() {
             const cls = document.getElementById('login-class').value;
             const q = (document.getElementById('login-search').value || '').trim().toLowerCase();
             const studentEl = document.getElementById('login-student');
+            const takenSet = new Set(bookings.map(b => String(b.nis)));
             const list = STUDENTS.filter(s => s.kelas === cls && (!q || s.nama.toLowerCase().includes(q) || s.nis.toLowerCase().includes(q)));
             studentEl.innerHTML = '<option value="">-- Pilih Nama Siswa --</option>' +
-                list.map(s => `<option value="${s.nis}">${s.nama} (${s.nis})</option>`).join('');
+                list.map(s => {
+                    const isTaken = takenSet.has(String(s.nis));
+                    return `<option value="${s.nis}">${s.nama} (${s.nis})${isTaken ? ' — SUDAH BOOKING' : ''}</option>`;
+                }).join('');
         }
-
-        function handleStudentLogin(e) {
+        async function handleStudentLogin(e) {
             e.preventDefault();
             const nis = document.getElementById('login-student').value;
             const found = STUDENTS.find(s => s.nis === nis);
@@ -729,11 +686,11 @@
                 showToast('Silakan pilih kelas dan nama siswa.', 'warning');
                 return;
             }
+            await pullFromSheet(true);
             currentUser = { role: 'student', nis: found.nis, name: found.nama, kelas: found.kelas };
             openApp();
         }
-
-        function handleAdminLogin(e) {
+        async function handleAdminLogin(e) {
             e.preventDefault();
             const pw = document.getElementById('login-admin-password').value;
             if (pw !== ADMIN_PASSWORD) {
@@ -744,14 +701,28 @@
             currentUser = { role: 'admin', name: officer, kelas: 'Admin' };
             document.getElementById('login-admin-password').value = '';
             openApp();
+            await pullFromSheet(true);
         }
-
+        function startAdminPolling() {
+            stopAdminPolling();
+            pollTimer = setInterval(() => {
+                if (currentUser?.role === 'admin' && navigator.onLine) {
+                    pullFromSheet(true);
+                }
+            }, 8000);
+        }
+        function stopAdminPolling() {
+            if (pollTimer) {
+                clearInterval(pollTimer);
+                pollTimer = null;
+            }
+        }
         function openApp() {
             document.getElementById('view-login').classList.add('hidden');
             document.getElementById('view-app').classList.remove('hidden');
             document.getElementById('header-user-name').textContent = currentUser.name;
-
             if (currentUser.role === 'student') {
+                stopAdminPolling();
                 document.getElementById('header-user-meta').textContent = `${currentUser.kelas} • NIS ${currentUser.nis}`;
                 document.getElementById('panel-student').classList.remove('hidden');
                 document.getElementById('panel-admin').classList.add('hidden');
@@ -766,11 +737,12 @@
                 updateOutboxUI();
                 updateAdminBoothStats();
                 switchAdminTab('scan');
+                startAdminPolling();
             }
         }
-
         function logout() {
             stopCamera();
+            stopAdminPolling();
             currentUser = null;
             document.getElementById('view-app').classList.add('hidden');
             document.getElementById('view-login').classList.remove('hidden');
@@ -784,7 +756,6 @@
             } while (bookings.some(b => String(b.numericCode) === code));
             return code;
         }
-
         function getCheckInOrderInBooth(boothId, nis) {
             const checkedInList = bookings
                 .filter(b => b.boothId === boothId && b.status === 'Sudah Scan' && b.checkedInAt)
@@ -792,14 +763,12 @@
             const idx = checkedInList.findIndex(b => b.nis === nis);
             return idx > -1 ? idx + 1 : null;
         }
-
         function renderBoothSelectionCards() {
             const container = document.getElementById('booth-cards-container');
             const alertEl = document.getElementById('booth-full-alert');
             const submitBtn = document.getElementById('btn-submit-booking');
             let anyFull = false;
             let availableCount = 0;
-
             container.innerHTML = BOOTHS.map(booth => {
                 const used = bookings.filter(b => b.boothId === booth.id).length;
                 const remaining = Math.max(0, booth.quota - used);
@@ -807,7 +776,6 @@
                 const pct = Math.min(100, Math.round((used / booth.quota) * 100));
                 if (isFull) anyFull = true;
                 else availableCount++;
-
                 return `
                     <div>
                         <input type="radio" name="selectedBooth" id="radio-${booth.id}" value="${booth.id}" class="sr-only booth-radio" ${isFull ? 'disabled' : ''} required>
@@ -838,28 +806,24 @@
                     </div>
                 `;
             }).join('');
-
             alertEl.classList.toggle('hidden', !anyFull);
             submitBtn.disabled = availableCount === 0;
             submitBtn.textContent = availableCount === 0 ? 'Semua Booth Penuh' : 'Konfirmasi & Booking Tiket Sekarang';
         }
-
-        function handleBookingSubmit(e) {
+        async function handleBookingSubmit(e) {
             e.preventDefault();
             if (!currentUser || currentUser.role !== 'student') return;
-
-            if (bookings.some(b => b.nis === currentUser.nis)) {
+            await pullFromSheet(true);
+            if (bookings.some(b => String(b.nis) === String(currentUser.nis))) {
                 renderStudentPanel();
                 showToast('NIS ini sudah memiliki tiket (1 siswa = 1 tiket).', 'warning');
                 return;
             }
-
             const selectedInput = document.querySelector('input[name="selectedBooth"]:checked');
             if (!selectedInput) {
                 showToast('Silakan pilih 1 booth terlebih dahulu.', 'warning');
                 return;
             }
-
             const booth = getBoothById(selectedInput.value);
             const used = bookings.filter(b => b.boothId === booth.id).length;
             if (used >= booth.quota) {
@@ -867,7 +831,6 @@
                 showToast(`${booth.name} sudah PENUH. Silakan pilih booth lain.`, 'error');
                 return;
             }
-
             const record = {
                 nis: currentUser.nis,
                 name: currentUser.name,
@@ -882,19 +845,24 @@
                 checkedInAt: '',
                 synced: false
             };
-
             bookings.push(record);
             saveState();
-            enqueueSync({ action: 'BOOKING', record });
+            const syncResult = await enqueueSync({ action: 'BOOKING', record });
+            if (syncResult?.error === 'DUPLICATE_NIS' || syncResult?.error === 'BOOTH_FULL') {
+                bookings = bookings.filter(b => !(b.nis === record.nis && b.numericCode === record.numericCode));
+                saveState();
+                await pullFromSheet(true);
+                renderStudentPanel();
+                showToast(syncResult.error === 'DUPLICATE_NIS' ? 'NIS sudah terbooking di perangkat lain.' : `${booth.name} sudah penuh di server.`, 'error');
+                return;
+            }
             renderStudentPanel();
             showToast(`Berhasil booking di ${booth.name}!`, 'success');
         }
-
         function renderStudentPanel() {
-            const ticket = bookings.find(b => b.nis === currentUser.nis);
+            const ticket = bookings.find(b => String(b.nis) === String(currentUser.nis));
             const bookingBox = document.getElementById('student-booking-box');
             const ticketBox = document.getElementById('student-ticket-box');
-
             if (!ticket) {
                 bookingBox.classList.remove('hidden');
                 ticketBox.classList.add('hidden');
@@ -904,10 +872,8 @@
                 renderBoothSelectionCards();
                 return;
             }
-
             bookingBox.classList.add('hidden');
             ticketBox.classList.remove('hidden');
-
             const booth = getBoothById(ticket.boothId);
             document.getElementById('tkt-name').textContent = ticket.name;
             document.getElementById('tkt-holder').textContent = `${ticket.name} • ${ticket.kelas}`;
@@ -917,7 +883,6 @@
             document.getElementById('tkt-booth-desc').textContent = booth.desc;
             document.getElementById('tkt-code').textContent = ticket.numericCode;
             document.getElementById('tkt-sync').textContent = ticket.synced ? 'Tersinkron' : 'Lokal / Outbox';
-
             const statusEl = document.getElementById('tkt-status');
             const scanTimeEl = document.getElementById('tkt-scan-time');
             if (ticket.status === 'Sudah Scan' && ticket.checkedInAt) {
@@ -931,31 +896,34 @@
                 statusEl.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#E86A17] text-white';
                 scanTimeEl.classList.add('hidden');
             }
-
             renderTicketCodes(ticket.numericCode);
         }
-
         function renderTicketCodes(numericCode) {
             const qrContainer = document.getElementById('tkt-qrcode');
             qrContainer.innerHTML = '';
             try {
                 if (typeof QRCode === 'function') {
-                    new QRCode(qrContainer, { text: numericCode, width: 152, height: 152, colorDark: '#0F1E36', colorLight: '#ffffff' });
+                    new QRCode(qrContainer, {
+                        text: String(numericCode),
+                        width: 156,
+                        height: 156,
+                        colorDark: '#0F1E36',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
                 } else {
                     qrContainer.innerHTML = `<div class="w-36 h-36 border-2 border-[#0F1E36] flex items-center justify-center font-mono font-bold text-xs">${numericCode}</div>`;
                 }
             } catch {}
-
             const svg = document.getElementById('tkt-barcode');
             try {
                 if (typeof JsBarcode === 'function') {
-                    JsBarcode(svg, numericCode, { format: 'CODE128', lineColor: '#0F1E36', width: 2, height: 48, displayValue: true, fontSize: 14 });
+                    JsBarcode(svg, String(numericCode), { format: 'CODE128', lineColor: '#0F1E36', width: 2.2, height: 52, displayValue: true, fontSize: 14, margin: 4 });
                 } else {
                     svg.innerHTML = `<text x="50%" y="32" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold">${numericCode}</text>`;
                 }
             } catch {}
         }
-
         function copyNumericCode() {
             const code = document.getElementById('tkt-code').textContent.trim();
             if (!code) return;
@@ -967,66 +935,48 @@
             document.body.removeChild(ta);
             showToast(`Kode angka ${code} disalin.`, 'success');
         }
-
-        // Download E-Ticket as PNG via HTML5 Canvas
         function downloadTicketPNG() {
-            const ticket = bookings.find(b => b.nis === currentUser?.nis);
+            const ticket = bookings.find(b => String(b.nis) === String(currentUser?.nis));
             if (!ticket) return;
             const booth = getBoothById(ticket.boothId);
-
             const canvas = document.createElement('canvas');
             canvas.width = 760;
             canvas.height = 1120;
             const ctx = canvas.getContext('2d');
-
-            // Background
             ctx.fillStyle = '#F5F1E8';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Outer Card
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(40, 40, 680, 1040);
             ctx.strokeStyle = '#D4AF37';
             ctx.lineWidth = 8;
             ctx.strokeRect(40, 40, 680, 1040);
-
-            // Header Gradient
             const grad = ctx.createLinearGradient(40, 40, 720, 300);
             grad.addColorStop(0, '#081221');
             grad.addColorStop(0.6, '#0F1E36');
             grad.addColorStop(1, '#6A0D25');
             ctx.fillStyle = grad;
             ctx.fillRect(44, 44, 672, 235);
-
             ctx.textAlign = 'center';
             ctx.fillStyle = '#D4AF37';
             ctx.font = 'bold 20px sans-serif';
             ctx.fillText('OFFICIAL PHOTOBOOTH PASS 2027', 380, 105);
-
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 34px Georgia, serif';
             ctx.fillText('Pelepasan Siswa SMAN 6 Bandung', 380, 160);
-
             ctx.fillStyle = '#E86A17';
             ctx.font = 'bold 22px sans-serif';
             ctx.fillText(PHOTOBOOTH_TIME, 380, 210);
-
-            // Student Info
             ctx.fillStyle = '#0F1E36';
             ctx.font = 'bold 30px sans-serif';
             ctx.fillText(ticket.name.slice(0, 32), 380, 340);
-
             ctx.fillStyle = '#6A0D25';
             ctx.font = 'bold 24px sans-serif';
             ctx.fillText(`${ticket.kelas}  •  NIS ${ticket.nis}`, 380, 382);
-
-            // Booth Box
             ctx.fillStyle = '#0F1E36';
             ctx.fillRect(90, 420, 580, 115);
             ctx.strokeStyle = '#D4AF37';
             ctx.lineWidth = 4;
             ctx.strokeRect(90, 420, 580, 115);
-
             ctx.fillStyle = '#D4AF37';
             ctx.font = 'bold 16px sans-serif';
             ctx.fillText('LOKASI BOOTH ANDA', 380, 455);
@@ -1036,8 +986,6 @@
             ctx.fillStyle = '#E86A17';
             ctx.font = 'bold 18px sans-serif';
             ctx.fillText(booth.desc, 380, 520);
-
-            // Draw QR Code from DOM canvas/img
             const qrCanvas = document.querySelector('#tkt-qrcode canvas');
             const qrImg = document.querySelector('#tkt-qrcode img');
             ctx.fillStyle = '#FFFFFF';
@@ -1045,23 +993,16 @@
             ctx.strokeStyle = '#D4AF37';
             ctx.lineWidth = 4;
             ctx.strokeRect(210, 575, 340, 340);
-            if (qrCanvas) {
-                ctx.drawImage(qrCanvas, 230, 595, 300, 300);
-            } else if (qrImg && qrImg.complete) {
-                ctx.drawImage(qrImg, 230, 595, 300, 300);
-            }
-
-            // Numeric Code Box
+            if (qrCanvas) ctx.drawImage(qrCanvas, 230, 595, 300, 300);
+            else if (qrImg && qrImg.complete) ctx.drawImage(qrImg, 230, 595, 300, 300);
             ctx.fillStyle = '#0F1E36';
             ctx.fillRect(190, 945, 380, 75);
             ctx.fillStyle = '#D4AF37';
             ctx.font = 'bold 40px monospace';
             ctx.fillText(ticket.numericCode, 380, 996);
-
             ctx.fillStyle = '#64748b';
             ctx.font = '16px sans-serif';
             ctx.fillText('Tunjukkan tiket ini kepada panitia saat sesi photobooth', 380, 1052);
-
             const link = document.createElement('a');
             link.download = `E-Ticket-SMAN6-${ticket.nis}-${ticket.numericCode}.png`;
             link.href = canvas.toDataURL('image/png');
@@ -1082,7 +1023,6 @@
             saveState();
             enqueueSync({ action: 'AUDIT', entry }, true);
         }
-
         function updateNetworkUI() {
             const dot = document.getElementById('net-dot');
             const text = document.getElementById('net-text');
@@ -1095,7 +1035,6 @@
                 text.textContent = 'Offline (Mode Antrean Lokal)';
             }
         }
-
         function updateOutboxUI() {
             const count = outboxQueue.length;
             const b1 = document.getElementById('outbox-count-badge');
@@ -1103,38 +1042,57 @@
             if (b1) b1.textContent = String(count);
             if (b2) b2.textContent = `${count} item tertunda`;
         }
-
+        async function postToSheet(url, payload) {
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                try {
+                    return JSON.parse(text);
+                } catch {
+                    return { ok: true };
+                }
+            } catch {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                return { ok: true, opaque: true };
+            }
+        }
         async function enqueueSync(payload, silent = false) {
-            const url = localStorage.getItem(STORAGE_SHEET_URL);
+            const url = getSheetUrl();
             if (!url) {
                 if (!silent) updateOutboxUI();
-                return;
+                return null;
             }
             if (!navigator.onLine) {
                 outboxQueue.push({ id: Date.now() + Math.random(), payload });
                 saveState();
-                return;
+                return { queued: true };
             }
             try {
-                await fetch(url, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
+                const resp = await postToSheet(url, payload);
+                if (resp && resp.ok === false) return resp;
                 if (payload.record) {
-                    const found = bookings.find(b => b.nis === payload.record.nis);
+                    const found = bookings.find(b => String(b.nis) === String(payload.record.nis));
                     if (found) found.synced = true;
                     saveState();
                 }
+                return resp;
             } catch {
                 outboxQueue.push({ id: Date.now() + Math.random(), payload });
                 saveState();
+                return { queued: true };
             }
         }
-
         async function flushOutbox() {
-            const url = localStorage.getItem(STORAGE_SHEET_URL);
+            const url = getSheetUrl();
             if (!url) {
                 showToast('URL Google Spreadsheet belum diisi.', 'warning');
                 return;
@@ -1152,49 +1110,59 @@
             const remaining = [];
             for (const item of pending) {
                 try {
-                    await fetch(url, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(item.payload)
-                    });
-                    sent++;
+                    const resp = await postToSheet(url, item.payload);
+                    if (resp && resp.ok === false && resp.error !== 'DUPLICATE_NIS') remaining.push(item);
+                    else sent++;
                 } catch {
                     remaining.push(item);
                 }
             }
             outboxQueue = remaining;
             saveState();
+            await pullFromSheet(true);
             showToast(`Berhasil mengirim ulang ${sent} item dari antrean.`, 'success');
         }
-
-        async function pullFromSheet() {
-            const url = localStorage.getItem(STORAGE_SHEET_URL);
+        async function pullFromSheet(silent = false) {
+            const url = getSheetUrl();
             if (!url) {
-                showToast('Simpan URL Web App Google Sheet terlebih dahulu.', 'warning');
+                if (!silent) showToast('Simpan URL Web App Google Sheet terlebih dahulu.', 'warning');
                 return;
             }
             try {
-                const res = await fetch(`${url}?action=list`);
+                const res = await fetch(`${url}?action=list&t=${Date.now()}`, { cache: 'no-store' });
                 const data = await res.json();
                 if (Array.isArray(data.bookings)) {
-                    bookings = data.bookings.map(b => ({ ...b, synced: true }));
+                    const pendingNis = new Set(outboxQueue.filter(o => o.payload?.record).map(o => String(o.payload.record.nis)));
+                    const localPending = bookings.filter(b => !b.synced && pendingNis.has(String(b.nis)));
+                    const mergedMap = new Map();
+                    data.bookings.forEach(b => mergedMap.set(String(b.nis), { ...b, numericCode: String(b.numericCode), synced: true }));
+                    localPending.forEach(b => {
+                        if (!mergedMap.has(String(b.nis))) mergedMap.set(String(b.nis), b);
+                    });
+                    bookings = Array.from(mergedMap.values());
                     if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
                     saveState();
-                    updateAdminBoothStats();
-                    renderRekapTable();
-                    renderArrivalTab();
-                    renderAuditTable();
-                    showToast(`Berhasil menarik ${bookings.length} data dari Google Sheet.`, 'success');
-                } else {
+                    if (currentUser?.role === 'student') {
+                        renderStudentPanel();
+                    } else if (currentUser?.role === 'admin') {
+                        updateAdminBoothStats();
+                        refreshSimulationSelect();
+                        if (!document.getElementById('admin-tab-rekap').classList.contains('hidden')) renderRekapTable();
+                        if (!document.getElementById('admin-tab-arrival').classList.contains('hidden')) renderArrivalTab();
+                        if (!document.getElementById('admin-tab-audit').classList.contains('hidden')) renderAuditTable();
+                    } else if (!document.getElementById('login-class').disabled) {
+                        populateStudentDropdown();
+                    }
+                    if (!silent) showToast(`Berhasil menarik ${bookings.length} data dari Google Sheet.`, 'success');
+                } else if (!silent) {
                     showToast('Format respons GET dari Sheet tidak valid.', 'error');
                 }
             } catch {
-                showToast('Gagal menarik data (pastikan deployment Apps Script: Anyone).', 'error');
+                if (!silent) showToast('Gagal menarik data (pastikan deployment Apps Script: Anyone).', 'error');
             }
         }
 
-        // ==================== PANEL PANITIA ====================
+        // ==================== PANEL PANITIA & SCANNER ====================
         function updateAdminBoothStats() {
             const container = document.getElementById('admin-booth-stats');
             if (!container) return;
@@ -1223,7 +1191,6 @@
                 `;
             }).join('');
         }
-
         function switchAdminTab(tab) {
             document.querySelectorAll('.admin-tab').forEach(btn => {
                 const active = btn.dataset.tab === tab;
@@ -1245,7 +1212,22 @@
                 if (tab === 'audit') renderAuditTable();
             }
         }
-
+        async function pickCameraDevice() {
+            if (typeof Html5Qrcode === 'undefined' || !Html5Qrcode.getCameras) {
+                return { facingMode };
+            }
+            try {
+                const cams = await Html5Qrcode.getCameras();
+                if (cams && cams.length > 0) {
+                    const backCam = cams.find(c => /back|rear|environment/i.test(c.label));
+                    const frontCam = cams.find(c => /front|user|face/i.test(c.label));
+                    if (facingMode === 'environment' && backCam) return backCam.id;
+                    if (facingMode === 'user' && frontCam) return frontCam.id;
+                    return cams[cams.length - 1].id;
+                }
+            } catch {}
+            return { facingMode };
+        }
         async function startCamera() {
             const statusEl = document.getElementById('cam-status');
             const fallbackEl = document.getElementById('cam-fallback');
@@ -1256,21 +1238,37 @@
             }
             try {
                 await stopCamera();
-                qrScanner = new Html5Qrcode('reader', {
-    formatsToSupport: [
-        Html5QrcodeSupportedFormats.QR_CODE,
-        Html5QrcodeSupportedFormats.CODE_128
-    ]
-});
+                const config = {
+                    fps: 15,
+                    qrbox: (viewfinderWidth, viewfinderHeight) => {
+                        const edge = Math.max(180, Math.min(viewfinderWidth, viewfinderHeight) * 0.72);
+                        return { width: Math.round(edge), height: Math.round(edge) };
+                    },
+                    aspectRatio: 1.333334,
+                    experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+                };
+                if (typeof Html5QrcodeSupportedFormats !== 'undefined') {
+                    config.formatsToSupport = [
+                        Html5QrcodeSupportedFormats.QR_CODE,
+                        Html5QrcodeSupportedFormats.CODE_128,
+                        Html5QrcodeSupportedFormats.CODE_39,
+                        Html5QrcodeSupportedFormats.EAN_13,
+                        Html5QrcodeSupportedFormats.EAN_8
+                    ];
+                }
+                qrScanner = new Html5Qrcode('reader', { verbose: false });
+                const camTarget = await pickCameraDevice();
                 await qrScanner.start(
-                    { facingMode },
-                    { fps: 10, qrbox: { width: 220, height: 220 } },
+                    camTarget,
+                    config,
                     (decodedText) => {
+                        const clean = String(decodedText || '').trim();
+                        if (!clean) return;
                         const now = Date.now();
-                        if (decodedText === lastScanCode && now - lastScanAt < 2500) return;
-                        lastScanCode = decodedText;
+                        if (clean === lastScanCode && now - lastScanAt < 2500) return;
+                        lastScanCode = clean;
                         lastScanAt = now;
-                        verifyQuery(decodedText);
+                        verifyQuery(clean);
                     },
                     () => {}
                 );
@@ -1283,41 +1281,45 @@
                 statusEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
             }
         }
-
         async function stopCamera() {
             if (qrScanner) {
                 try {
-                    await qrScanner.stop();
+                    if (qrScanner.isScanning) await qrScanner.stop();
                     await qrScanner.clear();
                 } catch {}
                 qrScanner = null;
             }
         }
-
         function switchCamera() {
             facingMode = facingMode === 'environment' ? 'user' : 'environment';
             startCamera();
         }
-
         async function handleFileScan(e) {
             const file = e.target.files && e.target.files[0];
-            if (!file || typeof Html5Qrcode === 'undefined') return;
+            if (!file) return;
             try {
-                const scanner = new Html5Qrcode('reader', {
-    formatsToSupport: [
-        Html5QrcodeSupportedFormats.QR_CODE,
-        Html5QrcodeSupportedFormats.CODE_128
-    ]
-});
-                const decoded = await scanner.scanFile(file, true);
-                verifyQuery(decoded);
+                if ('BarcodeDetector' in window) {
+                    const bitmap = await createImageBitmap(file);
+                    const detector = new BarcodeDetector({ formats: ['qr_code', 'code_128', 'code_39', 'ean_13', 'ean_8'] });
+                    const codes = await detector.detect(bitmap);
+                    if (codes && codes.length > 0 && codes[0].rawValue) {
+                        verifyQuery(codes[0].rawValue);
+                        return;
+                    }
+                }
+                if (typeof Html5Qrcode !== 'undefined') {
+                    const scanner = qrScanner || new Html5Qrcode('reader', { verbose: false });
+                    const decoded = await scanner.scanFile(file, true);
+                    verifyQuery(decoded);
+                    return;
+                }
+                showToast('Scanner tidak tersedia di browser ini.', 'error');
             } catch {
-                showToast('Barcode/QR pada foto tidak terbaca.', 'error');
+                showToast('Barcode/QR pada foto tidak terbaca. Coba foto lebih jelas atau pakai kode 8 digit.', 'error');
             } finally {
                 e.target.value = '';
             }
         }
-
         function handleManualScan(e) {
             e.preventDefault();
             const raw = (document.getElementById('manual-code-input').value || '').trim();
@@ -1328,13 +1330,11 @@
             verifyQuery(raw);
             document.getElementById('manual-code-input').value = '';
         }
-
         function refreshSimulationSelect() {
             const sel = document.getElementById('sim-ticket-select');
             sel.innerHTML = '<option value="">-- Pilih tiket untuk simulasi --</option>' +
                 bookings.map(b => `<option value="${b.numericCode}">[${b.numericCode}] ${b.name} (${b.kelas}) - ${getBoothById(b.boothId).name}</option>`).join('');
         }
-
         function simulateScan() {
             const code = document.getElementById('sim-ticket-select').value;
             if (!code) {
@@ -1343,20 +1343,18 @@
             }
             verifyQuery(code);
         }
-
         function verifyQuery(rawInput) {
             const q = String(rawInput || '').trim();
-            const digits = q.replace(/\D/g, '');
+            const digitsMatch = q.match(/\d{6,}/);
+            const digits = digitsMatch ? digitsMatch[0] : q.replace(/\D/g, '');
             const lower = q.toLowerCase();
-
-            let idx = bookings.findIndex(b => String(b.numericCode) === digits && digits.length >= 6);
+            let idx = -1;
+            if (digits.length === 8) idx = bookings.findIndex(b => String(b.numericCode) === digits);
+            if (idx === -1 && digits.length >= 6) idx = bookings.findIndex(b => String(b.numericCode) === digits || String(b.nis) === q);
             if (idx === -1) idx = bookings.findIndex(b => String(b.nis).toLowerCase() === lower);
-            if (idx === -1 && lower.length >= 3) {
-                idx = bookings.findIndex(b => b.name.toLowerCase().includes(lower));
-            }
+            if (idx === -1 && lower.length >= 3) idx = bookings.findIndex(b => b.name.toLowerCase().includes(lower));
 
             const box = document.getElementById('scan-result-box');
-
             if (idx === -1) {
                 playBeep('error');
                 addAuditLog('TIDAK_TERDAFTAR', q, 'Tiket / NIS / Nama tidak ditemukan.');
@@ -1364,10 +1362,8 @@
                 box.innerHTML = `<p class="font-display text-2xl font-bold text-rose-800">Tiket Tidak Ditemukan</p><p class="text-xs text-rose-700 mt-1">Pencarian: <span class="font-mono font-bold">${q}</span></p>`;
                 return;
             }
-
             const b = bookings[idx];
             const booth = getBoothById(b.boothId);
-
             if (b.status === 'Sudah Scan') {
                 playBeep('error');
                 const order = getCheckInOrderInBooth(b.boothId, b.nis);
@@ -1386,7 +1382,6 @@
                 `;
                 return;
             }
-
             b.status = 'Sudah Scan';
             b.checkedInAt = new Date().toISOString();
             playBeep('success');
@@ -1396,7 +1391,6 @@
             addAuditLog('VALID', b.numericCode, `${b.name} (${b.kelas}) check-in #${order} di ${booth.name}.`);
             updateAdminBoothStats();
             refreshSimulationSelect();
-
             box.className = 'lg:col-span-6 bg-emerald-50 rounded-3xl p-6 border-2 border-emerald-600 min-h-[380px] flex flex-col items-center justify-center text-center';
             box.innerHTML = `
                 <span class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-extrabold mb-2">CHECK-IN BERHASIL (VALID)</span>
@@ -1414,7 +1408,7 @@
             `;
         }
 
-        // TAB 2: KEDATANGAN
+        // ==================== TAB 2, 3, 4, 5 ====================
         function renderArrivalTab() {
             const filter = document.getElementById('arrival-booth-filter').value;
             const container = document.getElementById('arrival-list-container');
@@ -1422,7 +1416,6 @@
                 .filter(b => b.status === 'Sudah Scan' && b.checkedInAt)
                 .filter(b => filter === 'ALL' || b.boothId === filter)
                 .sort((a, b) => new Date(a.checkedInAt) - new Date(b.checkedInAt));
-
             if (list.length === 0) {
                 container.innerHTML = `<div class="p-8 text-center text-xs text-slate-500 bg-[#F5F1E8] rounded-2xl border border-[#D4AF37]/40">Belum ada peserta yang melakukan scan pada filter ini.</div>`;
                 return;
@@ -1450,25 +1443,20 @@
                 `;
             }).join('');
         }
-
-        // TAB 3: REKAP & KELOLA (UNDO + PINDAH BOOTH)
         function renderRekapTable() {
             const boothFilter = document.getElementById('filter-booth').value;
             const statusFilter = document.getElementById('filter-status').value;
             const q = (document.getElementById('filter-search').value || '').trim().toLowerCase();
-
             const rows = bookings.filter(b => {
                 if (boothFilter && b.boothId !== boothFilter) return false;
                 if (statusFilter && b.status !== statusFilter) return false;
                 if (q && !(`${b.name} ${b.nis} ${b.kelas} ${b.numericCode}`.toLowerCase().includes(q))) return false;
                 return true;
             });
-
             if (rows.length === 0) {
                 document.getElementById('rekap-tbody').innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-500">Belum ada data tiket yang sesuai filter.</td></tr>`;
                 return;
             }
-
             document.getElementById('rekap-tbody').innerHTML = rows.map(b => {
                 const booth = getBoothById(b.boothId);
                 const order = b.status === 'Sudah Scan' ? `#${getCheckInOrderInBooth(b.boothId, b.nis)}` : '-';
@@ -1493,9 +1481,8 @@
                 `;
             }).join('');
         }
-
         function openUndoModal(nis) {
-            const b = bookings.find(x => x.nis === nis);
+            const b = bookings.find(x => String(x.nis) === String(nis));
             if (!b) return;
             modalContext = { type: 'UNDO', nis };
             document.getElementById('modal-title').textContent = 'Undo Check-in Peserta';
@@ -1504,9 +1491,8 @@
             document.getElementById('modal-reason').value = '';
             document.getElementById('action-modal').classList.remove('hidden');
         }
-
         function openMoveBoothModal(nis) {
-            const b = bookings.find(x => x.nis === nis);
+            const b = bookings.find(x => String(x.nis) === String(nis));
             if (!b) return;
             modalContext = { type: 'MOVE', nis };
             document.getElementById('modal-title').textContent = 'Pindah Booth Manual';
@@ -1516,19 +1502,16 @@
             document.getElementById('modal-reason').value = '';
             document.getElementById('action-modal').classList.remove('hidden');
         }
-
         function closeActionModal() {
             document.getElementById('action-modal').classList.add('hidden');
             modalContext = null;
         }
-
         function submitActionModal(e) {
             e.preventDefault();
             if (!modalContext) return;
             const reason = document.getElementById('modal-reason').value.trim();
-            const b = bookings.find(x => x.nis === modalContext.nis);
+            const b = bookings.find(x => String(x.nis) === String(modalContext.nis));
             if (!b) return closeActionModal();
-
             if (modalContext.type === 'UNDO') {
                 b.status = 'Belum Scan';
                 b.checkedInAt = '';
@@ -1548,14 +1531,12 @@
                 addAuditLog('PINDAH_BOOTH', b.numericCode, `${b.name}: ${oldBooth.name} → ${newBooth.name} (${reason})`);
                 showToast(`${b.name} dipindahkan ke ${newBooth.name}.`, 'success');
             }
-
             closeActionModal();
             updateAdminBoothStats();
             renderRekapTable();
             renderArrivalTab();
             renderAuditTable();
         }
-
         function exportCSV() {
             const headers = ['Urutan Booth', 'NIS', 'Nama Siswa', 'Kelas', 'Lokasi Booth', 'Fasilitas', 'Kode Angka', 'Status', 'Waktu Scan'];
             const lines = bookings.map(b => {
@@ -1566,8 +1547,6 @@
             });
             downloadCSV([headers.join(','), ...lines].join('\n'), 'rekap-photobooth-sman6-2027.csv');
         }
-
-        // TAB 4: AUDIT LOG
         function renderAuditTable() {
             const tbody = document.getElementById('audit-tbody');
             if (auditLogs.length === 0) {
@@ -1591,13 +1570,11 @@
                 </tr>
             `).join('');
         }
-
         function exportAuditCSV() {
             const headers = ['Timestamp', 'Petugas', 'Hasil', 'Kode/NIS', 'Keterangan'];
             const lines = auditLogs.map(l => [l.timestamp, `"${l.officer}"`, l.result, l.codeOrNis, `"${(l.detail || '').replace(/"/g, "'")}"`].join(','));
             downloadCSV([headers.join(','), ...lines].join('\n'), 'audit-log-photobooth-sman6-2027.csv');
         }
-
         function downloadCSV(content, filename) {
             const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
@@ -1607,12 +1584,9 @@
             a.click();
             URL.revokeObjectURL(url);
         }
-
-        // TAB 5: GOOGLE SHEET (LOCKSERVICE + DOGET + DOPOST + AUDITLOG)
         function initSheetSettings() {
-            document.getElementById('sheet-url-input').value = localStorage.getItem(STORAGE_SHEET_URL) || '';
+            document.getElementById('sheet-url-input').value = getSheetUrl();
             document.getElementById('apps-script-code').textContent = `const MAX_QUOTA = 100;
-
 function getOrCreateSheet(name, headers) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(name);
@@ -1622,23 +1596,21 @@ function getOrCreateSheet(name, headers) {
   }
   return sh;
 }
-
-// Sinkronisasi 2 Arah (GET)
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
 function doGet(e) {
   const sh = getOrCreateSheet('Photobooth2027', ['nis','name','kelas','boothId','boothLabel','boothDesc','numericCode','waktuPhotobooth','status','bookedAt','checkedInAt']);
   const logSh = getOrCreateSheet('AuditLog', ['timestamp','officer','result','codeOrNis','detail']);
-  const rows = sh.getDataRange().getValues().slice(1).map(r => ({
+  const rows = sh.getDataRange().getValues().slice(1).filter(r => r[0]).map(r => ({
     nis: String(r[0]), name: r[1], kelas: r[2], boothId: r[3], boothLabel: r[4], boothDesc: r[5],
     numericCode: String(r[6]), waktuPhotobooth: r[7], status: r[8], bookedAt: r[9], checkedInAt: r[10]
   }));
-  const logs = logSh.getDataRange().getValues().slice(1).reverse().slice(0, 200).map(r => ({
+  const logs = logSh.getDataRange().getValues().slice(1).filter(r => r[0]).reverse().slice(0, 200).map(r => ({
     timestamp: r[0], officer: r[1], result: r[2], codeOrNis: String(r[3]), detail: r[4]
   }));
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, bookings: rows, auditLogs: logs }))
-    .setMimeType(ContentService.MimeType.JSON);
+  return jsonOut({ ok: true, bookings: rows, auditLogs: logs });
 }
-
-// Transaksi Atomik dengan LockService (POST)
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -1646,36 +1618,29 @@ function doPost(e) {
     const payload = JSON.parse(e.postData.contents);
     const sh = getOrCreateSheet('Photobooth2027', ['nis','name','kelas','boothId','boothLabel','boothDesc','numericCode','waktuPhotobooth','status','bookedAt','checkedInAt']);
     const logSh = getOrCreateSheet('AuditLog', ['timestamp','officer','result','codeOrNis','detail']);
-
     if (payload.action === 'AUDIT' && payload.entry) {
       const a = payload.entry;
       logSh.appendRow([a.timestamp, a.officer, a.result, a.codeOrNis, a.detail]);
-      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+      return jsonOut({ ok: true });
     }
-
     const d = payload.record;
-    if (!d) return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Empty record' })).setMimeType(ContentService.MimeType.JSON);
-
+    if (!d || !d.nis) return jsonOut({ ok: false, error: 'Empty record' });
     const rows = sh.getDataRange().getValues();
-    if (payload.action === 'BOOKING') {
-      const boothCount = rows.slice(1).filter(r => r[3] === d.boothId).length;
-      if (boothCount >= MAX_QUOTA) {
-        return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'BOOTH_FULL' })).setMimeType(ContentService.MimeType.JSON);
-      }
-    }
-
     const rowIdx = rows.findIndex((r, idx) => idx > 0 && String(r[0]) === String(d.nis));
+    if (payload.action === 'BOOKING') {
+      if (rowIdx > -1) return jsonOut({ ok: false, error: 'DUPLICATE_NIS' });
+      const boothCount = rows.slice(1).filter(r => r[3] === d.boothId).length;
+      if (boothCount >= MAX_QUOTA) return jsonOut({ ok: false, error: 'BOOTH_FULL' });
+    }
     const rowData = [d.nis, d.name, d.kelas, d.boothId, d.boothLabel, d.boothDesc, d.numericCode, d.waktuPhotobooth, d.status, d.bookedAt, d.checkedInAt || ''];
     if (rowIdx > -1) sh.getRange(rowIdx + 1, 1, 1, rowData.length).setValues([rowData]);
     else sh.appendRow(rowData);
-
-    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    return jsonOut({ ok: true });
   } finally {
     lock.releaseLock();
   }
 }`;
         }
-
         function copyAppsScript() {
             const code = document.getElementById('apps-script-code').textContent;
             const ta = document.createElement('textarea');
@@ -1686,24 +1651,25 @@ function doPost(e) {
             document.body.removeChild(ta);
             showToast('Kode Apps Script disalin.', 'success');
         }
-
         function saveSheetUrl() {
             const url = document.getElementById('sheet-url-input').value.trim();
             localStorage.setItem(STORAGE_SHEET_URL, url);
             showToast('URL Google Spreadsheet disimpan.', 'success');
+            if (url) pullFromSheet(true);
         }
 
         window.addEventListener('online', () => {
             updateNetworkUI();
             if (outboxQueue.length > 0) flushOutbox();
+            else pullFromSheet(true);
         });
         window.addEventListener('offline', updateNetworkUI);
         document.addEventListener('DOMContentLoaded', () => {
             initClassDropdowns();
             updateNetworkUI();
             updateOutboxUI();
+            pullFromSheet(true);
         });
     </script>
 </body>
 </html>
-```
