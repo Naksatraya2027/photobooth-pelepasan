@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -1256,7 +1256,12 @@
             }
             try {
                 await stopCamera();
-                qrScanner = new Html5Qrcode('reader');
+                qrScanner = new Html5Qrcode('reader', {
+    formatsToSupport: [
+        Html5QrcodeSupportedFormats.QR_CODE,
+        Html5QrcodeSupportedFormats.CODE_128
+    ]
+});
                 await qrScanner.start(
                     { facingMode },
                     { fps: 10, qrbox: { width: 220, height: 220 } },
@@ -1298,7 +1303,12 @@
             const file = e.target.files && e.target.files[0];
             if (!file || typeof Html5Qrcode === 'undefined') return;
             try {
-                const scanner = qrScanner || new Html5Qrcode('reader');
+                const scanner = new Html5Qrcode('reader', {
+    formatsToSupport: [
+        Html5QrcodeSupportedFormats.QR_CODE,
+        Html5QrcodeSupportedFormats.CODE_128
+    ]
+});
                 const decoded = await scanner.scanFile(file, true);
                 verifyQuery(decoded);
             } catch {
