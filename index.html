@@ -558,6 +558,7 @@
         let auditLogs = loadJSON(STORAGE_AUDIT, []);
         let outboxQueue = loadJSON(STORAGE_OUTBOX, []);
         let currentUser = null;
+        let selectedBoothId = '';
         let qrScanner = null;
         let facingMode = 'environment';
         let lastScanCode = '';
@@ -686,6 +687,7 @@
                 showToast('Silakan pilih kelas dan nama siswa.', 'warning');
                 return;
             }
+            selectedBoothId = '';
             await pullFromSheet(true);
             currentUser = { role: 'student', nis: found.nis, name: found.nama, kelas: found.kelas };
             openApp();
@@ -744,11 +746,25 @@
             stopCamera();
             stopAdminPolling();
             currentUser = null;
+            selectedBoothId = '';
             document.getElementById('view-app').classList.add('hidden');
             document.getElementById('view-login').classList.remove('hidden');
         }
 
         // ==================== BOOKING & E-TICKET ====================
+        function selectBooth(boothId) {
+            const radio = document.getElementById(`radio-${boothId}`);
+            if (radio && radio.disabled) return;
+            selectedBoothId = boothId;
+            if (radio) radio.checked = true;
+            document.querySelectorAll('.booth-card').forEach(card => {
+                card.classList.remove('ring-2', 'ring-[#D4AF37]', 'border-[#6A0D25]', 'bg-[#fff4ee]');
+            });
+            const activeLabel = document.querySelector(`label[for="radio-${boothId}"]`);
+            if (activeLabel) {
+                activeLabel.classList.add('ring-2', 'ring-[#D4AF37]', 'border-[#6A0D25]', 'bg-[#fff4ee]');
+            }
+        }
         function generateNumericCode() {
             let code = '';
             do {
@@ -774,12 +790,13 @@
                 const remaining = Math.max(0, booth.quota - used);
                 const isFull = remaining <= 0;
                 const pct = Math.min(100, Math.round((used / booth.quota) * 100));
+                const isSelected = !isFull && selectedBoothId === booth.id;
                 if (isFull) anyFull = true;
                 else availableCount++;
                 return `
                     <div>
-                        <input type="radio" name="selectedBooth" id="radio-${booth.id}" value="${booth.id}" class="sr-only booth-radio" ${isFull ? 'disabled' : ''} required>
-                        <label for="radio-${booth.id}" class="booth-card block p-4 rounded-2xl border-2 border-slate-200 bg-white cursor-pointer transition hover:border-[#D4AF37]">
+                        <input type="radio" name="selectedBooth" id="radio-${booth.id}" value="${booth.id}" class="sr-only booth-radio" ${isFull ? 'disabled' : ''} ${isSelected ? 'checked' : ''} onchange="selectBooth('${booth.id}')">
+                        <label for="radio-${booth.id}" onclick="selectBooth('${booth.id}')" class="booth-card block p-4 rounded-2xl border-2 ${isSelected ? 'border-[#6A0D25] ring-2 ring-[#D4AF37] bg-[#fff4ee]' : 'border-slate-200 bg-white'} cursor-pointer transition hover:border-[#D4AF37]">
                             <div class="flex flex-wrap items-start justify-between gap-2">
                                 <div>
                                     <div class="flex items-center gap-2">
@@ -813,20 +830,24 @@
         async function handleBookingSubmit(e) {
             e.preventDefault();
             if (!currentUser || currentUser.role !== 'student') return;
+
+            const checkedRadio = document.querySelector('input[name="selectedBooth"]:checked');
+            const chosenBoothId = (checkedRadio && !checkedRadio.disabled ? checkedRadio.value : '') || selectedBoothId;
+            if (!chosenBoothId) {
+                showToast('Silakan pilih 1 booth terlebih dahulu.', 'warning');
+                return;
+            }
+
             await pullFromSheet(true);
             if (bookings.some(b => String(b.nis) === String(currentUser.nis))) {
                 renderStudentPanel();
                 showToast('NIS ini sudah memiliki tiket (1 siswa = 1 tiket).', 'warning');
                 return;
             }
-            const selectedInput = document.querySelector('input[name="selectedBooth"]:checked');
-            if (!selectedInput) {
-                showToast('Silakan pilih 1 booth terlebih dahulu.', 'warning');
-                return;
-            }
-            const booth = getBoothById(selectedInput.value);
+            const booth = getBoothById(chosenBoothId);
             const used = bookings.filter(b => b.boothId === booth.id).length;
             if (used >= booth.quota) {
+                selectedBoothId = '';
                 renderBoothSelectionCards();
                 showToast(`${booth.name} sudah PENUH. Silakan pilih booth lain.`, 'error');
                 return;
@@ -1143,7 +1164,9 @@
                     if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
                     saveState();
                     if (currentUser?.role === 'student') {
-                        renderStudentPanel();
+                        const hasTicket = bookings.some(b => String(b.nis) === String(currentUser.nis));
+                        if (hasTicket) renderStudentPanel();
+                        else renderBoothSelectionCards();
                     } else if (currentUser?.role === 'admin') {
                         updateAdminBoothStats();
                         refreshSimulationSelect();
